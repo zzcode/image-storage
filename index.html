@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 DrawThings 图片画廊</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .stats {
+            background: rgba(255,255,255,0.2);
+            border-radius: 15px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .image-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .image-wrapper {
+            position: relative;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+        .image-wrapper img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #e9ecef;
+            cursor: pointer;
+        }
+        .image-info {
+            padding: 20px;
+        }
+        .image-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            word-break: break-all;
+            line-height: 1.4;
+        }
+        .image-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #666;
+            font-size: 12px;
+        }
+        .image-size {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        .image-date {
+            color: #999;
+        }
+        .preview-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 13px;
+            transition: opacity 0.3s;
+        }
+        .preview-btn:hover {
+            opacity: 0.9;
+        }
+        .empty-state {
+            text-align: center;
+            color: white;
+            padding: 100px 20px;
+            grid-column: 1 / -1;
+        }
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .refresh-btn:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 DrawThings 图片画廊</h1>
+        <div class="stats">
+            📁 图片目录: ~/Pictures | 📊 共 9 张图片 | 🕐 更新时间: 2026-03-25 13:10:23
+        </div>
+        <div class="gallery">
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="a_beautiful_18_year_old_british_girl_and_a_handsome_1_8m_tall_young_man_wearing_sunglasses__holding_hands_together__walking_on_the_streets_of_london_2712581504.png" alt="a_beautiful_18_year_old_british_girl_and_a_handsome_1_8m_tall_young_man_wearing_sunglasses__holding_hands_together__walking_on_the_streets_of_london_2712581504.png" loading="lazy" 
+                         onclick="window.open('a_beautiful_18_year_old_british_girl_and_a_handsome_1_8m_tall_young_man_wearing_sunglasses__holding_hands_together__walking_on_the_streets_of_london_2712581504.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">a_beautiful_18_year_old_british_girl_and_a_handsome_1_8m_tal...</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.3 MB</span>
+                        <span class="image-date">2026-03-25 12:52</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="a_beautiful_18_year_old_british_girl_and_a_handsome_1_8m_tall_young_man_wearing_sunglasses__holding_hands_together__walking_on_the_streets_of_london_2712581504.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="test_3175215530.png" alt="test_3175215530.png" loading="lazy" 
+                         onclick="window.open('test_3175215530.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">test_3175215530.png</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.2 MB</span>
+                        <span class="image-date">2026-03-25 12:46</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="test_3175215530.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="_1081691123.png" alt="_1081691123.png" loading="lazy" 
+                         onclick="window.open('_1081691123.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">_1081691123.png</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.2 MB</span>
+                        <span class="image-date">2026-03-25 10:47</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="_1081691123.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="_3954675069.png" alt="_3954675069.png" loading="lazy" 
+                         onclick="window.open('_3954675069.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">_3954675069.png</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.6 MB</span>
+                        <span class="image-date">2026-03-25 10:40</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="_3954675069.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__2102932846.png" alt="delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__2102932846.png" loading="lazy" 
+                         onclick="window.open('delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__2102932846.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis...</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.2 MB</span>
+                        <span class="image-date">2026-03-25 10:27</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__2102932846.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__3785856789.png" alt="delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__3785856789.png" loading="lazy" 
+                         onclick="window.open('delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__3785856789.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis...</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.3 MB</span>
+                        <span class="image-date">2026-03-25 10:14</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="delete_啊_beautiful_18_year_old_british_girl_carrying_a_louis_vuitton_handbag__walking_on_the_streets_of_london__fashionable_outfit__elegant_style__sunny_day__street_photography_style__3785856789.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="london_girl_20260325_101130.png" alt="london_girl_20260325_101130.png" loading="lazy" 
+                         onclick="window.open('london_girl_20260325_101130.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">london_girl_20260325_101130.png</div>
+                    <div class="image-meta">
+                        <span class="image-size">710.6 KB</span>
+                        <span class="image-date">2026-03-25 10:12</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="london_girl_20260325_101130.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="啊_beautifulmongolianwomanriding_啊_horsegallopingonthevastgrassland__traditionalclothing__bluesky__whiteclouds__windblowing__dynamicmotion__highquality__detailed__8_看__photorealist_2305782302.png" alt="啊_beautifulmongolianwomanriding_啊_horsegallopingonthevastgrassland__traditionalclothing__bluesky__whiteclouds__windblowing__dynamicmotion__highquality__detailed__8_看__photorealist_2305782302.png" loading="lazy" 
+                         onclick="window.open('啊_beautifulmongolianwomanriding_啊_horsegallopingonthevastgrassland__traditionalclothing__bluesky__whiteclouds__windblowing__dynamicmotion__highquality__detailed__8_看__photorealist_2305782302.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">啊_beautifulmongolianwomanriding_啊_horsegallopingonthevastgra...</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.4 MB</span>
+                        <span class="image-date">2026-03-25 09:11</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="啊_beautifulmongolianwomanriding_啊_horsegallopingonthevastgrassland__traditionalclothing__bluesky__whiteclouds__windblowing__dynamicmotion__highquality__detailed__8_看__photorealist_2305782302.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-card">
+                <div class="image-wrapper">
+                    <img src="a_cute_3_year_old_chinese_boy_riding_a_scooter__happy_expression__outdoor_playground__sunny_day__colorful_clothes__high_quality__detailed__8k__photorealistic___4267732322.png" alt="a_cute_3_year_old_chinese_boy_riding_a_scooter__happy_expression__outdoor_playground__sunny_day__colorful_clothes__high_quality__detailed__8k__photorealistic___4267732322.png" loading="lazy" 
+                         onclick="window.open('a_cute_3_year_old_chinese_boy_riding_a_scooter__happy_expression__outdoor_playground__sunny_day__colorful_clothes__high_quality__detailed__8k__photorealistic___4267732322.png', '_blank')">
+                </div>
+                <div class="image-info">
+                    <div class="image-name">a_cute_3_year_old_chinese_boy_riding_a_scooter__happy_expres...</div>
+                    <div class="image-meta">
+                        <span class="image-size">1.5 MB</span>
+                        <span class="image-date">2026-03-24 19:36</span>
+                    </div>
+                    <div style="margin-top: 10px; text-align: right;">
+                        <a href="a_cute_3_year_old_chinese_boy_riding_a_scooter__happy_expression__outdoor_playground__sunny_day__colorful_clothes__high_quality__detailed__8k__photorealistic___4267732322.png" target="_blank" class="preview-btn">查看原图</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <a href="/" class="refresh-btn" title="刷新">🔄</a>
+</body>
+</html>

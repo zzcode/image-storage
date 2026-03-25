@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>cookie</key>
+	<string>38AD20C8-F635-441C-AFCC-11C13FFDDD90</string>
+	<key>deferSyncCount</key>
+	<integer>1</integer>
+	<key>journalSerialNumber</key>
+	<integer>3</integer>
+	<key>menuItemsSyncCount</key>
+	<integer>1</integer>
+	<key>syncCount</key>
+	<integer>2</integer>
+	<key>version</key>
+	<integer>1</integer>
+</dict>
+</plist>
